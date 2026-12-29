@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<!-- Built by bygg.mjs. Nothing may leave this page: no network, no forms, scripts only from this folder. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Toptint · interactive demo</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<!-- popup.js sets all text. The site name is for screen readers only. -->
+<h1 id="site" class="sr"></h1>
+<header><button id="open"></button></header>
+<main id="view">
+  <div id="scene" hidden>
+    <div id="picture"></div>
+    <div class="compare"><span id="before" aria-hidden="true"></span><input id="compare" type="range" min="0" max="100"><span id="after" aria-hidden="true"></span></div>
+  </div>
+  <section id="warning" role="group" aria-labelledby="warnTitle" hidden>
+    <!-- How the script usually looks on the page, and how it looks now. Same angle and shades as popup-scenes.js. -->
+    <div id="usual" aria-hidden="true">
+      <svg viewBox="0 0 380 124" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M34.0 66.0L101.0 104.7L101.0 108.4L34.0 69.7z" fill="#9a9a9a"/><path d="M159.9 70.6L101.0 104.7L101.0 108.4L159.9 74.3z" fill="#cfcfcf"/><path d="M93.0 32.0L159.9 70.6L101.0 104.7L34.0 66.0z" fill="#fff"/><path d="M93.4 35.5L102.2 40.5L99.0 42.4L90.2 37.3z" fill="#111" stroke="none"/><path d="M109.3 44.6L138.0 61.2L134.8 63.0L106.1 46.5z" fill="#d9d9de" stroke="none"/><path d="M56.4 61.4L96.2 84.4L96.2 91.8L56.4 68.8z" fill="#3a3a3a"/><path d="M131.2 64.2L96.2 84.4L96.2 91.8L131.2 71.6z" fill="#5a5a5a"/><path d="M91.4 41.2L131.2 64.2L96.2 84.4L56.4 61.4z" fill="#111"/><path d="M220.0 66.0L287.0 104.7L287.0 108.4L220.0 69.7z" fill="#9a9a9a"/><path d="M345.9 70.6L287.0 104.7L287.0 108.4L345.9 74.3z" fill="#cfcfcf"/><path d="M279.0 32.0L345.9 70.6L287.0 104.7L220.0 66.0z" fill="#fff"/><path d="M279.4 35.5L288.2 40.5L285.0 42.4L276.2 37.3z" fill="#111" stroke="none"/><path d="M295.3 44.6L324.0 61.2L320.8 63.0L292.1 46.5z" fill="#d9d9de" stroke="none"/><path d="M277.4 48.6L317.2 71.6L282.2 91.8L242.4 68.8z" fill="none" stroke-dasharray="4 3.5"/><path d="M181 68h18m-6-6 6 6-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="usually"></span><span id="now"></span>
+    </div>
+    <h2 id="warnTitle"></h2>
+    <p id="warnText"></p>
+    <div class="two"><a id="warnAsk" class="block" hidden></a><button id="warnOff" class="block" hidden></button><button id="warnYes" class="block stop"></button></div>
+    <div class="links"><button id="warnDisable" hidden></button><button id="warnEdit" hidden></button><button id="warnLater"></button></div>
+  </section>
+  <div class="text">
+    <h2 id="name" hidden></h2>
+    <p id="about" aria-live="polite"></p>
+    <p id="feedback" role="status"></p>
+    <button id="reload" hidden></button>
+    <p id="saves" hidden></p>
+    <button id="aiReview" class="block" hidden></button>
+    <button id="act" class="block" hidden></button>
+  </div>
+  <div id="rows"></div>
+</main>
+<section id="ai" hidden>
+  <button id="ask" aria-controls="aiBox"><span id="askHint"></span><b id="askText"></b></button>
+  <div id="aiBox" hidden><small id="aiText"></small><small id="aiNotice"></small><button id="aiShare"></button></div>
+</section>
+<script src="shim.js"></script>
+<script src="popup-demo.js"></script>
+</body></html>

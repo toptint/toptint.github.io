@@ -1,0 +1,126 @@
+/* Measures and colours follow ideer/skisser/2026-12-28-popup-b1-final.html. Chrome shows at most 600 px.
+   The pictures are drawn for a light surface, so the scene and the tiles stay light in the dark theme. */
+:root {
+  color-scheme:light dark;
+  --paper:#fff;
+  --ink:#111;
+  --muted:#5c5c61;
+  --line:#ececee;
+  --soft:#f4f4f6;
+  --pressed:#e8e8ec;
+  --scene:#f3f3f1;
+  --tile:#f4f4f6;
+  --tileHover:#eaeaee;
+}
+*,*::before,*::after {box-sizing:border-box}
+[hidden] {display:none!important}
+body {position:relative;width:380px;margin:0;background:var(--paper);color:var(--ink);font:400 14px/1.5 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.011em}
+button,input {font:inherit;letter-spacing:inherit;color:inherit}
+button {cursor:pointer;border:0;background:none;padding:0}
+h1,h2,p {margin:0}
+svg {display:block}
+:focus-visible {outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+header {position:absolute;z-index:2;top:12px;right:8px}
+#open {padding:6px 8px;border-radius:7px;font-weight:600;font-size:13px}
+#open:hover {background:var(--pressed)}
+/* The scene behind the button is light in both themes. */
+body:has(#scene:not([hidden])) #open {color:#111;outline-color:#111}
+body:has(#scene:not([hidden])) #open:hover {background:#e6e6e3}
+
+#scene {position:relative;height:188px;overflow:hidden;background:var(--scene);color:#111}
+#picture svg {width:380px;height:204px;margin-top:-16px}
+.compare {position:absolute;left:20px;right:20px;bottom:12px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:600;font-size:13px}
+#compare {appearance:none;width:100%;height:28px;margin:0;background:linear-gradient(#111,#111) center/100% 3px no-repeat;cursor:grab}
+#compare::-webkit-slider-thumb {appearance:none;width:34px;height:26px;border-radius:5px;border:2px solid #111;background:linear-gradient(90deg,#0000 9px,#111 9px 11px,#0000 11px 14px,#111 14px 16px,#0000 16px 19px,#111 19px 21px,#0000 21px) center/30px 10px no-repeat,#fff;box-shadow:0 4px 0 #111}
+#compare:active {cursor:grabbing}
+#compare:active::-webkit-slider-thumb {transform:translateY(2px);box-shadow:0 2px 0 #111}
+#compare:focus-visible {outline-color:#111;outline-offset:4px;border-radius:4px}
+
+.text {padding:16px 20px 0}
+#scene[hidden] + .text {padding:48px 20px 8px}
+/* One line. The whole name is in the title and for screen readers. */
+#name {font-size:28px;line-height:31px;font-weight:700;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px;margin-bottom:-6px}
+#name.long {font-size:22px}
+#about,#feedback {margin:5px 0 14px;color:var(--muted);line-height:21px;overflow-wrap:anywhere}
+/* The answer to a click takes the place of the description, so the popup keeps its height. */
+#about:empty,#about:has(+ #feedback:not(:empty)) {display:none}
+/* Never display:none, since a screen reader must know the region before the answer comes. */
+#feedback:empty {margin:0}
+#reload {display:block;margin:-10px 0 12px;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#saves {margin:-8px 0 12px;color:var(--muted);font-size:12px;line-height:17px}
+
+/* A block from the mark: a front and two shaded sides. */
+.block {--d:8px;--edge:#111;position:relative;display:block;width:calc(100% - 8px);height:44px;margin-bottom:8px;background:#111;color:#fff;border:2px solid var(--edge);font-weight:700;font-size:16px;letter-spacing:-.02em;transition:transform .12s}
+.block::before,.block::after {content:'';position:absolute;border:2px solid var(--edge);transition:.12s}
+.block::before {left:-2px;top:100%;width:calc(100% + 2px);height:var(--d);background:#9a9a9a;transform:skewX(45deg);transform-origin:0 0}
+.block::after {top:-2px;left:100%;width:var(--d);height:calc(100% + 2px);background:#cfcfcf;transform:skewY(45deg);transform-origin:0 0}
+.block:hover {transform:translate(2px,2px);--d:6px}
+.block:active {transform:translate(6px,6px);--d:2px}
+.block.stop {background:#fff;color:#111}
+.block:focus-visible {outline-offset:11px;border-radius:3px}
+
+.group {margin-top:8px}
+.group:first-child {margin-top:18px}
+#rows:not(:empty) {padding-bottom:12px}
+.caption {display:flex;gap:8px;padding:0 20px;font-size:12px;line-height:16px;color:var(--muted)}
+.caption b {font-weight:600;color:var(--ink)}
+/* 24 px high to click, upwards so that the text stays in place. */
+.caption button {margin:-8px -5px 0 auto;padding:8px 5px 0;outline-offset:0;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.caption button:hover {text-decoration-thickness:2px}
+.tiles {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:3px;padding:0 12px}
+.tiles button {position:relative;display:grid;justify-items:center;align-content:start;min-width:0;padding:4px 8px 6px;border-radius:10px;background:var(--tile);color:#111;font-weight:600;font-size:12px;line-height:14px;letter-spacing:-.02em}
+.tiles button:hover {background:var(--tileHover)}
+.tiles [aria-pressed=true],.tiles [aria-pressed=true]:hover {background:var(--scene);box-shadow:inset 0 0 0 2px #111}
+.tiles button:focus-visible {outline-offset:2px;border-radius:10px}
+.tiles svg {width:64px;height:35px;margin-bottom:2px}
+.tiles .label {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;padding-bottom:2px;margin-bottom:-2px;overflow:hidden;overflow-wrap:anywhere;text-align:center}
+/* The row scrolls sideways and the button in the caption shows the rest. */
+/* The padding gives room for the mark around a tile in focus. The scroll padding brings a cut-off tile clear of the faded edge. */
+.tiles.roll {display:flex;overflow-x:auto;scrollbar-width:none;margin:-2px 0 -5px;padding-block:5px;scroll-padding-inline:28px}
+.roll button {flex:0 0 85.25px}
+.roll.more {mask-image:linear-gradient(90deg,#000 calc(100% - 28px),#0003)}
+.roll.less {mask-image:linear-gradient(90deg,#0003,#000 28px)}
+.roll.more.less {mask-image:linear-gradient(90deg,#0003,#000 28px calc(100% - 28px),#0003)}
+
+#ask {display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;padding:0 20px;border-top:2px solid var(--line);font-size:13px;color:var(--muted);text-align:left}
+#ask b {font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+#ask:hover {background:var(--soft)}
+#ask:active {background:var(--pressed)}
+#ask:focus-visible {outline-offset:-5px;border-radius:12px}
+/* Room for the row within 600 px: a slightly lower scene, and the sharing choice takes the place of the tiles. */
+body:has(#ai:not([hidden])) #scene {height:172px}
+body:has(#ai:not([hidden])) #picture svg {height:188px}
+/* The line about saved data takes its height from the scene. */
+body:has(#ai:not([hidden])):has(#saves:not([hidden])) #scene {height:151px}
+body:has(#ai:not([hidden])):has(#saves:not([hidden])) #picture svg {height:167px}
+body:has(#aiBox:not([hidden])) #rows {display:none}
+/* Review and Disable share one line, so a new version takes no more height. */
+.text:has(#aiReview:not([hidden])) {display:flex;flex-wrap:wrap;gap:0 20px}
+.text:has(#aiReview:not([hidden])) > * {flex:0 0 100%}
+.text:has(#aiReview:not([hidden])) > .block {flex-basis:calc(50% - 14px)}
+#aiBox {padding:6px 20px 12px;font-size:12px;line-height:17px;color:var(--muted)}
+#aiText,#aiNotice {display:block;font-size:inherit}
+#aiNotice {margin-top:4px}
+#aiShare {margin-top:4px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* "Still working?" takes the place of the card. The answer region below stays, and so do the tiles. */
+.asking #scene,.asking #name,.asking #about,.asking #act,.asking #saves,.asking #aiReview,.asking #reload {display:none}
+.asking .text {padding-top:0}
+#usual {position:relative;height:150px;padding-top:6px;background:var(--scene);color:#111;font-weight:600;font-size:13px}
+#usual svg {width:380px;height:124px}
+#usual span {position:absolute;bottom:10px;width:120px;margin-left:-60px;text-align:center}
+#usually {left:97px}
+#now {left:283px}
+#warning > :not(#usual) {margin-inline:20px}
+#warnTitle {margin-top:16px;font-size:28px;line-height:31px;font-weight:700;letter-spacing:-.045em}
+#warnText {margin:5px 0 14px;color:var(--muted);line-height:21px;overflow-wrap:anywhere}
+.two {display:flex;gap:18px;padding-right:8px}
+.two .block {flex:1;width:auto;margin-bottom:0}
+a.block {display:flex;align-items:center;justify-content:center;text-decoration:none}
+#warning .links {display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+#warning .links button {min-height:24px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#warnLater {margin-left:auto}
+#feedback b {font-weight:600;color:var(--ink)}
+.tiles .mark {position:absolute;top:5px;left:5px;width:17px;height:17px;border-radius:50%;background:#111;color:#fff;font-weight:700;font-size:11px;line-height:17px;text-align:center}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important}}
