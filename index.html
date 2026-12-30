@@ -1,238 +1,214 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Toptint · Ask your AI to change a website</title>
-<meta name="description" content="Websites are full of things you never asked for. Toptint is an extension for Chrome on your computer: tell your own AI what bothers you, it writes the change, and nothing runs until you have checked it. Early version.">
+<title>Toptint · Make the web feel like yours</title>
+<meta name="description" content="Make your favorite websites easier to use with Toptint, an early Chrome extension for computers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Crect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%23111%22/%3E%3Cpolygon points=%2254.53%2C29.00 111.36%2C61.81 92.42%2C72.75 35.58%2C39.94%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C39.94 92.42%2C72.75 92.42%2C88.06 35.58%2C55.25%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2292.42%2C72.75 111.36%2C61.81 111.36%2C77.12 92.42%2C88.06%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2254.53%2C50.88 73.47%2C61.81 35.58%2C83.69 16.64%2C72.75%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2216.64%2C72.75 35.58%2C83.69 35.58%2C99.00 16.64%2C88.06%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C83.69 73.47%2C61.81 73.47%2C77.12 35.58%2C99.00%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <style>
-/* Colours, type and the block shape follow the extension (popup.css). System fonts only.
-   Light values first, for browsers without light-dark() (Safari before 17.5). */
+/* The palette, type and raised button follow extension/popup.css. */
 :root {
+  color-scheme:light;
   --paper:#fff;
   --ink:#111;
-  --muted:#55555a;
-  --line:#dcdcdf;
+  --muted:#5c5c61;
+  --line:#ececee;
+  --soft:#f4f4f6;
   --scene:#f3f3f1;
-  --tile:#f4f4f6;
-  --side1:#9a9a9a;
-  --side2:#cfcfcf;
-  --link:#4338ca;
+  --action:#111;
+  --action-ink:#fff;
 }
-@supports (color: light-dark(#000,#fff)) {
-:root {
-  color-scheme:light dark;
-  --paper:light-dark(#fff,#1a1a1c);
-  --ink:light-dark(#111,#f1f1f3);
-  --muted:light-dark(#55555a,#b4b4ba);
-  --line:light-dark(#dcdcdf,#3b3b40);
-  --scene:light-dark(#f3f3f1,#232326);
-  --tile:light-dark(#f4f4f6,#2b2b2e);
-  --side1:light-dark(#9a9a9a,#6e6e73);
-  --side2:light-dark(#cfcfcf,#98989d);
-  --link:light-dark(#4338ca,#a5a0ff);
-}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#1f1f21;
+  --ink:#f1f1f3;
+  --muted:#b0b0b6;
+  --line:#38383c;
+  --soft:#2b2b2e;
+  --scene:#dededb;
+  --action:#fff;
+  --action-ink:#111;
 }
 * {box-sizing:border-box}
-body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:-.011em;overflow-wrap:break-word}
-.wrap {max-width:1000px;margin-inline:auto;padding-inline:24px}
-a {color:var(--link);text-underline-offset:3px}
-:focus-visible {outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
-h1,h2 {line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
-h2 {font-size:clamp(26px,4vw,34px);margin:0 0 16px}
-p {margin:0 0 14px}
-button {font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
-
-header {display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:20px}
-.brand {display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.035em}
-.brand svg {display:block;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
-header nav {display:flex;gap:6px 20px;flex-wrap:wrap;font-size:16px}
-
-/* A short pitch: problem, idea, demo, why it is different, what you could say, where it is today. */
-.bar,.hero {background:var(--scene)}
-.hero .wrap {padding-block:0 56px}
-.hero h1 {font-size:clamp(36px,6.4vw,58px);letter-spacing:-.05em;line-height:1.04;margin:14px 0 16px;max-width:14em}
-.lead {font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:30em;margin:0}
-.tag {display:inline-block;margin:0;padding:2px 10px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:650}
-.idea {padding-block:56px}
-.idea p {font-size:clamp(19px,2.4vw,23px);max-width:30em;margin:0}
-.band {background:var(--scene)}
-.band .wrap {padding-block:56px}
-.band h2 + p {margin-bottom:20px;max-width:34em}
-
-/* The demo: a simulated AI beside the real popup (demo/). Both are light, as the popup is light only (popup.js). */
-.stage {display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 40px;align-items:start}
-.demo-label {display:inline-block;margin:0 0 12px;padding:2px 10px;border-radius:999px;background:var(--paper);font-size:14px;font-weight:650}
-.ai {padding:20px;border-radius:12px;background:#fff;color:#111;box-shadow:0 0 0 1px var(--line),0 14px 36px rgb(0 0 0 / .14);font-size:16px;line-height:1.45}
-.ai-head {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 14px}
-.ai-head b {font-size:19px;letter-spacing:-.03em}
-.ai-head span {font-size:13px;font-weight:650;color:#5c5c61}
-
-/* Say it → check it → fixed when the site changes. A block from the mark: a front and two shaded sides, as on the buttons in the popup. */
-.steps {list-style:none;margin:0 0 16px;padding:0;counter-reset:step;display:grid;gap:8px}
-.steps li {position:relative;padding:3px 0 0 42px;counter-increment:step;color:#77777c;min-height:30px}
-.steps li::before {content:counter(step);position:absolute;left:0;top:2px;width:26px;height:26px;display:grid;place-items:center;background:#fff;color:#111;border:2px solid #111;font-weight:700;font-size:14px;box-shadow:2px 2px 0 #cfcfcf,4px 4px 0 #9a9a9a}
-.steps li.now {color:#111;font-weight:650}
-.steps li.now::before {background:#111;color:#fff}
-.steps li.done::before {content:'✓'}
-
-.chat {display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;margin:0 0 12px;padding:12px;border-radius:10px;background:#f4f4f6}
-.chat p {margin:0;max-width:88%;padding:8px 12px;border-radius:12px;font-size:15px}
-.chat .bot {align-self:flex-start;box-shadow:none;background:#fff;padding:8px 12px;border-radius:12px 12px 12px 4px}
-.chat .me {align-self:flex-end;background:#111;color:#fff;border-radius:12px 12px 4px 12px}
-.chat small {display:block;font-size:12px;opacity:.75}
-#say {display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px}
-#say .wish {padding:8px 14px;border:2px solid #111;border-radius:999px;background:#fff;font-weight:600;font-size:15px}
-#say .wish:hover {background:#111;color:#fff}
-#say .hint {flex-basis:100%;margin:0;font-weight:650}
-#say .again {padding:4px 2px;border:0;background:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#5c5c61}
-.block {--edge:#111;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;margin:0 10px 10px 0;background:#111;color:#fff;border:2px solid var(--edge);font-weight:700;font-size:16px;letter-spacing:-.02em}
-.block::before,.block::after {content:'';position:absolute;border:2px solid var(--edge)}
-.block::before {left:-2px;top:100%;width:calc(100% + 2px);height:8px;background:#9a9a9a;transform:skewX(45deg);transform-origin:0 0}
-.block::after {top:-2px;left:100%;width:8px;height:calc(100% + 2px);background:#cfcfcf;transform:skewY(45deg);transform-origin:0 0}
-.page {display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:8px 12px;border-radius:10px;background:#f3f3f1;font-size:14px;font-weight:600}
-.page svg {flex:none;width:120px;height:auto}
-.page small {display:block;color:#5c5c61;font-weight:500}
-#page-part .dash,#page-part .q {display:none}
-#page-part.gone .solid {display:none}
-#page-part.gone .dash,#page-part.back .q {display:inline}
-
-.demo {margin:0;width:100%;max-width:380px;justify-self:center}
-.demo-box {position:relative;height:540px;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 36px rgb(0 0 0 / .14)}
-.demo-box iframe {display:block;width:380px;height:540px;border:0;transform-origin:0 0}
-.demo-note {min-height:3.2em;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
-/* My scripts in Toptint, simplified, over the popup. */
-.sheet {position:absolute;inset:0;overflow-y:auto;padding:18px 20px;background:#fff;color:#111;font-size:15px;line-height:1.4}
-.sheet[hidden] {display:none}
-.sheet h3 {margin:6px 0 2px;font-size:24px;letter-spacing:-.04em}
-.sheet-tag {display:inline-block;margin:0;padding:2px 8px;border-radius:999px;background:#f4f4f6;font-size:12px;font-weight:650}
-.sheet-state {color:#5c5c61}
-.sheet pre {margin:0 0 10px;padding:10px;border-radius:8px;background:#f4f4f6;font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
-.sheet-warn {font-size:14px;color:#5c5c61}
-.sheet-row {display:flex;align-items:center;gap:14px}
-.sheet .back {border:0;background:none;padding:10px 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-
-section.part {padding-block:56px 0}
-.points {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;list-style:none;margin:0;padding:0}
-.points li {padding-top:14px;border-top:2px solid var(--ink)}
-.points b {display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
-
-.quotes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 20px;padding:0}
-.quotes li {padding:12px 16px;border-radius:12px 12px 12px 4px;background:var(--tile);font-size:18px;font-weight:600;letter-spacing:-.02em}
-.ready {color:var(--muted);max-width:34em}
-
-.today {max-width:36em}
-.ask {margin-top:32px;padding:24px;border:2px solid var(--ink);border-radius:12px}
-.ask h2 {margin-bottom:8px}
-.ask p {margin:0;font-size:clamp(18px,2.2vw,21px)}
-
-footer {margin-top:64px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-footer .wrap {padding-block:24px 40px}
-footer p {margin:6px 0}
-
-@media (max-width:760px) {.stage,.points,.quotes {grid-template-columns:minmax(0,1fr)}}
-@media (max-width:420px) {.wrap {padding-inline:18px} .ai {padding:16px} .page svg {width:96px} .ask {padding:18px}}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.011em}
+.wrap {width:min(1080px,100% - 48px);margin-inline:auto}
+a {color:inherit;text-underline-offset:.2em}
+:focus-visible {outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.13;letter-spacing:-.043em;font-weight:700}
+h1 {font-size:clamp(2.7rem,7.1vw,5.2rem);max-width:15ch;text-wrap:balance}
+h2 {font-size:clamp(1.95rem,4.7vw,3rem);text-wrap:balance}
+h3 {font-size:1.22rem}
+header {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand {display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:750;text-decoration:none}
+.brand svg {display:block}
+nav {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:.95rem}
+.theme {display:flex;align-items:center;gap:6px;color:var(--muted)}
+select {font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.hero {padding-block:clamp(34px,6.5vw,84px) 42px}
+.platform {color:var(--muted);font-weight:650;margin-bottom:12px}
+.lead {font-size:clamp(1.12rem,2.2vw,1.35rem);max-width:53ch;margin:16px 0 24px;color:var(--muted)}
+.action {display:inline-block;margin:0 6px 6px 0;padding:9px 18px;border:2px solid #111;box-shadow:3px 3px 0 #cfcfcf,6px 6px 0 #9a9a9a;background:var(--action);color:var(--action-ink);font-weight:700;text-decoration:none}
+.action:hover {box-shadow:2px 2px 0 #cfcfcf,4px 4px 0 #9a9a9a}
+section:not(.hero) {padding-block:clamp(30px,5vw,62px);border-top:1px solid var(--line)}
+.intro {color:var(--muted);max-width:62ch;margin:12px 0 22px}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card {overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.card-copy {padding:16px}
+.card-copy p {margin-top:5px;color:var(--muted)}
+.card-copy a {display:inline-block;margin-top:8px;font-weight:650}
+.art {height:118px;display:grid;place-items:center;overflow:hidden;background:var(--scene);color:#111}
+.mini {width:min(72%,225px);height:78px;border:2px solid #111;border-radius:6px;background:#fff;box-shadow:4px 4px 0 #9a9a9a}
+.mini-bar {display:block;height:16px;padding-left:7px;border-bottom:1px solid #111;font-size:8px;line-height:14px;letter-spacing:1px}
+.mini-read {width:62%;margin:11px auto}
+.mini-read b {display:block;width:60%;height:7px;margin-bottom:7px;border-radius:2px;background:#111}
+.mini-read span {display:block;height:3px;margin-top:4px;border-radius:3px;background:#9a9a9a}
+.mini-read span:last-child {width:70%}
+.mini-videos {display:flex;justify-content:center;gap:8px;padding:11px}
+.mini-videos span {display:grid;place-items:center;width:34%;height:28px;background:#e8e8ec;border-radius:4px;font-size:9px}
+.mini-top {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px}
+.mini-top span {width:40%;height:18px;background:repeating-linear-gradient(#9a9a9a 0 2px,transparent 2px 6px)}
+.mini-top b {padding:3px 5px;border:1px solid #111;border-radius:3px;font-size:9px;white-space:nowrap}
+.browser {border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.toolbar {display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.window-dots {white-space:nowrap;color:var(--muted);letter-spacing:.13em}
+.address {flex:1;padding:4px 10px;border-radius:6px;background:var(--soft);color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.toolbar-label {font-size:.875rem;font-weight:700}
+.desktop {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:18px;align-items:start;padding:18px}
+.sample {background:#fff;color:#111;border-radius:8px;min-height:300px;padding:clamp(16px,3vw,30px)}
+.masthead {font-size:clamp(1.3rem,3vw,1.95rem);font-weight:750;letter-spacing:-.04em;border-bottom:2px solid #111;padding-bottom:9px}
+.sample article {margin-top:20px;line-height:1.28}
+.sample article h3 {font-size:clamp(1.6rem,3vw,2.25rem);margin-bottom:10px}
+.sample article p + p {margin-top:10px}
+.sample.reading article {max-width:68ch;margin-inline:auto;line-height:1.8}
+.demo {min-width:0}
+.demo-box {width:100%;max-width:380px;overflow:hidden;border-radius:10px;background:#fff;height:390px;box-shadow:0 4px 14px rgb(0 0 0 /.16)}
+.demo-box iframe {display:block;width:380px;height:540px;transform-origin:top left;border:0}
+.demo-note {padding-top:10px;color:var(--muted);font-size:.875rem}
+.scene-status {margin-top:10px;font-size:.875rem;font-weight:700}
+.feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,4vw,48px)}
+.feature p,.status p {margin-top:9px;color:var(--muted)}
+.feature .example-box {padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.example-box p {margin-top:8px}
+.example-box .signal {display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-weight:650;color:var(--ink)}
+.status {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.feedback {padding:18px;background:var(--soft);border-radius:12px}
+footer {padding-block:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+footer p + p {margin-top:6px}
+@media (max-width:730px) {
+  .desktop,.cards,.feature,.status {grid-template-columns:minmax(0,1fr)}
+  .desktop {gap:14px;padding:12px}
+  .demo {width:min(380px,100%);margin-inline:auto}
+  .sample {min-height:0}
+  .card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
+  .art {height:auto;min-height:115px}
+}
+@media (max-width:440px) {
+  .wrap {width:calc(100% - 30px)}
+  nav {gap:6px 13px}
+  .toolbar {gap:7px;padding-inline:10px}
+  .card-copy {padding:12px}
+  .mini-top {padding-inline:6px}
+}
 </style>
+<script src="demo/frame.js" defer></script>
+</head>
 <body>
-<div class="bar">
-  <div class="wrap">
-    <header>
-      <a class="brand" href="index.html"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#111"/><polygon points="54.53,29.00 111.36,61.81 92.42,72.75 35.58,39.94" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,39.94 92.42,72.75 92.42,88.06 35.58,55.25" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="92.42,72.75 111.36,61.81 111.36,77.12 92.42,88.06" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="54.53,50.88 73.47,61.81 35.58,83.69 16.64,72.75" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="16.64,72.75 35.58,83.69 35.58,99.00 16.64,88.06" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,83.69 73.47,61.81 73.47,77.12 35.58,99.00" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>Toptint</a>
-      <nav aria-label="Page"><a href="#demo">Try it</a><a href="#opinion">Your opinion</a><a href="privacy.html">Privacy</a></nav>
-    </header>
-  </div>
-</div>
-<main id="top">
-  <!-- 1 · The problem -->
-  <section class="hero" aria-labelledby="problem-title">
-    <div class="wrap">
-      <p class="tag">Early version · we would like your opinion</p>
-      <h1 id="problem-title">Websites are full of things you never asked for.</h1>
-      <p class="lead">Shorts, pop-ups, recommendations, clutter. Today you need a separate extension for each annoyance, or you have to write code.</p>
+<header class="wrap">
+  <a class="brand" href="index.html"><svg width="44" height="44" aria-hidden="true" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#111"/><polygon points="54.53,29.00 111.36,61.81 92.42,72.75 35.58,39.94" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,39.94 92.42,72.75 92.42,88.06 35.58,55.25" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="92.42,72.75 111.36,61.81 111.36,77.12 92.42,88.06" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="54.53,50.88 73.47,61.81 35.58,83.69 16.64,72.75" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="16.64,72.75 35.58,83.69 35.58,99.00 16.64,88.06" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,83.69 73.47,61.81 73.47,77.12 35.58,99.00" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>Toptint</a>
+  <nav aria-label="Page">
+    <a href="#library">Library</a> <a href="#demo">Try it</a>
+    <a href="#opinion">Feedback</a>
+    <label class="theme">Theme <select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="platform">An extension for Chrome on your computer</p>
+    <h1 id="hero-title">Websites are full of things you never asked for.</h1>
+    <p class="lead">Make your favorite sites feel like yours. Hide the clutter, get rid of things you keep scrolling past, and keep what you came for. Start with a ready-made change from the library.</p>
+    <a class="action" href="#library">Browse ready-made changes</a>
+  </section>
+  <section id="library" aria-labelledby="library-title">
+    <h2 id="library-title">Pick a change and make it yours</h2>
+    <p class="intro">Open Toptint on a site to see ready-made changes you can use there. Pick one to try, and turn it off whenever you like.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-read"><b></b><span></span><span></span><span></span></div></div></div>
+        <div class="card-copy"><h3>Reading mode</h3><p>Give crowded articles shorter lines and more room to breathe.</p><a href="#demo">Try this change</a></div>
+      </article>
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-videos"><span>▶</span><span>▶</span></div></div></div>
+        <div class="card-copy"><h3>Hide Shorts</h3><p>Hide Shorts cards and shelves while you browse YouTube.</p></div>
+      </article>
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-top"><span></span><b>↑ Top</b></div></div></div>
+        <div class="card-copy"><h3>Back to top</h3><p>Go straight back to the top of a long page with one click.</p></div>
+      </article>
     </div>
   </section>
-
-  <!-- 2 · The idea in one sentence -->
-  <section class="idea" aria-labelledby="idea-title">
-    <div class="wrap">
-      <h2 id="idea-title">Just say what you want changed.</h2>
-      <p>Toptint is an extension for Chrome on your computer: tell your own AI what bothers you on a site, it writes the change, and Toptint runs it safely in your browser.</p>
-    </div>
-  </section>
-
-  <!-- 3 · The demo. The simulated AI (demo/frame.js) beside the real popup with Chrome simulated (demo/shim.js).
-       When the popup changes: node packaging/pages/demo/bygg.mjs --skriv (one classic script, so that it also runs from disk). -->
-  <section class="band" id="demo" aria-labelledby="demo-title">
-    <div class="wrap">
-        <h2 id="demo-title">Try it here</h2>
-        <p>Pick a wish and follow it from your AI to Toptint, and back again when the site changes.</p>
-        <p class="demo-label" id="demo-label">Interactive demo – nothing on your computer changes</p>
-        <div class="stage">
-          <div class="ai" role="group" aria-labelledby="ai-title">
-            <p class="ai-head"><b id="ai-title">Your AI</b><span>Simulated. No AI is used here.</span></p>
-            <ol class="steps" id="steps">
-              <li data-step="1">Say what you want changed</li>
-              <li data-step="2">Check it in Toptint and turn it on</li>
-              <li data-step="3">If the site changes, your AI fixes it</li>
-            </ol>
-            <div class="chat" id="chat" role="log" aria-label="Conversation"></div>
-            <div id="say"></div>
-            <div class="page">
-              <svg viewBox="26 26 142 88" aria-hidden="true" stroke="#111" stroke-width="1.5" stroke-linejoin="round"><path d="M34.0 66.0L101.0 104.7L101.0 108.4L34.0 69.7z" fill="#9a9a9a"/><path d="M159.9 70.6L101.0 104.7L101.0 108.4L159.9 74.3z" fill="#cfcfcf"/><path d="M93.0 32.0L159.9 70.6L101.0 104.7L34.0 66.0z" fill="#fff"/><path d="M93.4 35.5L102.2 40.5L99.0 42.4L90.2 37.3z" fill="#111" stroke="none"/><path d="M109.3 44.6L138.0 61.2L134.8 63.0L106.1 46.5z" fill="#d9d9de" stroke="none"/><g id="page-part"><g class="solid"><path d="M56.4 61.4L96.2 84.4L96.2 91.8L56.4 68.8z" fill="#3a3a3a"/><path d="M131.2 64.2L96.2 84.4L96.2 91.8L131.2 71.6z" fill="#5a5a5a"/><path d="M91.4 41.2L131.2 64.2L96.2 84.4L56.4 61.4z" fill="#111"/></g><path class="dash" d="M91.4 48.6L131.2 71.6L96.2 91.8L56.4 68.8z" fill="none" stroke-dasharray="4 3.5"/><g class="q"><circle cx="140" cy="44" r="9" fill="#fff" stroke-width="2"/><path d="M137 41.5a3 3 0 1 1 4 2.8c-1 .5-1 1.2-1 2.2M140 49.5v.5" fill="none" stroke-width="2" stroke-linecap="round"/></g></g></svg>
-              <p><small>The news site, as a picture</small><span id="page-state" role="status"></span></p>
-            </div>
+  <section id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">Try Reading mode</h2>
+    <p class="intro">Select <strong>Reading mode</strong> in the Toptint menu, then <strong>Try it</strong>. See what changes on the sample page and use <strong>Disable</strong> to undo it.</p>
+    <div class="browser">
+      <div class="toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span class="address">news.example.com</span><span class="toolbar-label">Toptint open</span></div>
+      <div class="desktop">
+        <div>
+          <div class="sample" id="sample">
+            <p class="masthead">The Sunday Edition</p>
+            <article>
+              <h3>A slower way to see the city</h3>
+              <p>Early on Sundays, the river path is quiet. Stalls are just opening at the market, and the smell of bread drifts down the street.</p>
+              <p>Take the route along the old railway bridge and you’ll pass the public gardens before reaching the harbor.</p>
+            </article>
           </div>
-          <figure class="demo" aria-label="The real Toptint menu">
-            <div class="demo-box"><iframe src="demo/index.html" title="The Toptint menu, as if it were open on a news site"></iframe><div class="sheet" id="sheet" role="dialog" aria-label="My scripts in Toptint" hidden></div></div>
-            <p class="demo-note" id="demo-note" role="status"></p>
-          </figure>
+          <p class="scene-status" id="scene-status" role="status">Before · Reading mode is off</p>
         </div>
+        <figure class="demo">
+          <div class="demo-box"><iframe src="demo/index.html" title="Interactive Toptint extension popup"></iframe></div>
+          <figcaption class="demo-note"><span id="demo-note" role="status">A preview of the desktop extension. Changes stay on this sample page.</span> <a href="#sample">See the sample page</a>.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
-
-  <div class="wrap">
-    <!-- 4 · Why it is different -->
-    <section class="part" id="different" aria-labelledby="different-title">
-      <h2 id="different-title">Why it is different</h2>
-      <ul class="points">
-        <li><b>Your own AI</b>Made for Claude Desktop on your computer first; other AI apps may follow. No Toptint account and no Toptint server.</li>
-        <li><b>Nothing runs until you say yes</b>You check every change before it runs, and Disable undoes it.</li>
-        <li><b>It notices when a site changes</b>Toptint asks “Still working?”, and your AI writes a fix for you to check.</li>
-      </ul>
-    </section>
-
-    <!-- 5 · What you could say -->
-    <section class="part" id="examples" aria-labelledby="examples-title">
-      <h2 id="examples-title">What you could say</h2>
-      <ul class="quotes">
-        <li>“Hide the comments on this news site.”</li>
-        <li>“Stop the newsletter pop-up on this shop.”</li>
-        <li>“Show me the recipe first, not the life story.”</li>
-        <li>“Make this forum easier to read: bigger text, no sidebar.”</li>
-      </ul>
-      <p class="ready">Or start with one of thirteen ready-made changes, no AI needed, such as Hide Shorts on YouTube™ and Reading mode.</p>
-    </section>
-
-    <!-- 6 · Where it is today, and the question -->
-    <section class="part" id="opinion" aria-labelledby="today-title">
+  <section class="feature" id="custom" aria-labelledby="custom-title">
+    <div>
+      <h2 id="custom-title">Want a change that’s missing?</h2>
+      <p>Connect an assistant you already use and describe what you want to change. It can prepare a change for that site. You review it in Toptint and decide when to turn it on.</p>
+    </div>
+    <div class="example-box">
+      <h3>A shop keeps showing a newsletter pop-up</h3>
+      <p>Ask your assistant to hide it. Once you approve the change, you can browse that shop without the pop-up getting in the way.</p>
+    </div>
+  </section>
+  <section class="feature" id="watch" aria-labelledby="watch-title">
+    <div>
+      <h2 id="watch-title">Get a heads-up when a change might have stopped working</h2>
+      <p>Websites change. Toptint can spot signs that one of your own active changes may have stopped working. Open the menu to check the page. If your connected assistant made the change, you can ask it for a fix and review the fix before turning it on.</p>
+    </div>
+    <div class="example-box">
+      <h3>The newsletter pop-up is back</h3>
+      <p>Toptint may ask you to check whether the change still works.</p>
+      <p class="signal">Still working?</p>
+    </div>
+  </section>
+  <section id="opinion" class="status" aria-labelledby="today-title">
+    <div>
       <h2 id="today-title">Where it is today</h2>
-      <!-- LAUNCH: add the link to the Chrome Web Store here when the listing is public. -->
-      <p class="today">An early version for Chrome on a computer. The AI part has not yet been tried with a real AI app, and what your AI reads on a site goes to its provider.</p>
-      <div class="ask">
-        <h2>Would you use it?</h2>
-        <p>What would you change first?</p>
-      </div>
-    </section>
-  </div>
+      <p>Toptint is an early desktop Chrome extension. You can explore the library and try the menu here on any screen.</p>
+      <p>Connecting your own assistant through MCP is still in testing. If you share a site with the assistant, what it reads goes to its provider.</p>
+    </div>
+    <div class="feedback">
+      <h3>Tell us what you’d change first</h3>
+      <p>Reply to the person who sent you this page. Tell them the site you had in mind, what you’d change, or where the demo felt unclear.</p>
+    </div>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/toptint">GitHub</a></p>
-    <p>YouTube and Google Search are trademarks of Google LLC. Toptint is not affiliated with or endorsed by Google.</p>
-  </div>
+<footer class="wrap">
+  <p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/toptint">GitHub</a></p>
+  <p>YouTube is a trademark of Google LLC. Toptint is not affiliated with or endorsed by Google.</p>
 </footer>
-<script src="demo/frame.js"></script>
 </body>
 </html>
