@@ -7,6 +7,7 @@ const swedish = document.documentElement.lang === "sv";
 let height = 540;
 
 const people = document.querySelector('.people');
+const storyAction = document.getElementById('story-action');
 const stories = {
   nora:{
     address:'inspiration.example / Hall',
@@ -34,6 +35,7 @@ let person = 'nora';
 
 function showStoryEffect(on) {
   sample.classList.toggle('is-after',on);
+  storyAction.textContent = on ? 'Visa före' : 'Visa efter';
   status.textContent = stories[person][on ? 'after' : 'before'];
 }
 
@@ -46,12 +48,16 @@ function selectPerson(value) {
   document.getElementById('story-address').textContent = story.address;
   document.getElementById('story-title').textContent = story.title;
   document.getElementById('story-description').textContent = story.description;
-  document.getElementById('demo-note').textContent = 'Välj Try it i menyn. Återställ med Disable.';
+  document.getElementById('demo-note').textContent = 'Knappen Visa efter använder Try it i Toptint-menyn. Visa före återställer ändringen.';
+  storyAction.disabled = true;
   showStoryEffect(false);
-  frame.src = 'demo/index.html?person=' + person;
+  frame.src = 'demo/index.html?person=' + person + '&v=2';
 }
 
 if (people) {
+  storyAction.addEventListener('click',() => {
+    frame.contentWindow.postMessage({toptintDemo:'story-toggle'},'*');
+  });
   people.addEventListener('change',() => selectPerson(people.querySelector(':checked').value));
   selectPerson(people.querySelector(':checked').value);
 }
@@ -76,6 +82,9 @@ addEventListener('message', ({source,data}) => {
   if (data.toptintDemo === 'size' && Number.isFinite(data.height) && data.height > 0) {
     height = Math.min(800,Math.ceil(data.height));
     fit();
+  }
+  if (data.toptintDemo === 'story-ready' && people && data.person === person) {
+    storyAction.disabled = false;
   }
   if (data.toptintDemo === 'story' && people && data.person === person && typeof data.on === 'boolean') {
     showStoryEffect(data.on);

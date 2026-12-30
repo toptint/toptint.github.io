@@ -63,6 +63,28 @@
       }}
   };
 
+  if (scene) {
+    const currentName = () => document.getElementById('name').textContent;
+    addEventListener('DOMContentLoaded',() => {
+      const ready = new MutationObserver(checkReady);
+      function checkReady() {
+        if (currentName() !== scene.name) return;
+        ready.disconnect();
+        post({toptintDemo:'story-ready',person});
+      }
+      ready.observe(document.body,{subtree:true,childList:true});
+      checkReady();
+    });
+    addEventListener('message',({source:sender,data}) => {
+      if (sender !== parent || data?.toptintDemo !== 'story-toggle') return;
+      if (currentName() !== scene.name) {
+        const card = [...document.querySelectorAll('.tiles button')].find(tile =>
+          tile.querySelector('.label')?.textContent === scene.name);
+        card?.click();
+      }
+      if (currentName() === scene.name) document.getElementById('act').click();
+    });
+  }
   const size = () => post({toptintDemo:'size',height:document.documentElement.offsetHeight});
   addEventListener('DOMContentLoaded',() => new ResizeObserver(size).observe(document.body));
 })();
