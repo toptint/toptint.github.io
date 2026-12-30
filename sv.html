@@ -7,8 +7,8 @@
 <title>Toptint · Gör dina favoritsajter till dina</title>
 <meta name="description" content="Gör dina favoritsajter enklare att använda med Toptint, ett nytt Chrome-tillägg för dator.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Crect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%23111%22/%3E%3Cpolygon points=%2254.53%2C29.00 111.36%2C61.81 92.42%2C72.75 35.58%2C39.94%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C39.94 92.42%2C72.75 92.42%2C88.06 35.58%2C55.25%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2292.42%2C72.75 111.36%2C61.81 111.36%2C77.12 92.42%2C88.06%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2254.53%2C50.88 73.47%2C61.81 35.58%2C83.69 16.64%2C72.75%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2216.64%2C72.75 35.58%2C83.69 35.58%2C99.00 16.64%2C88.06%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C83.69 73.47%2C61.81 73.47%2C77.12 35.58%2C99.00%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="story-a7bf8b1e4b56/page.css?v=2">
-<script src="story-a7bf8b1e4b56/demo/frame.js?v=2" defer></script>
+<link rel="stylesheet" href="story-9f7702b21495/page.css?v=2">
+<script src="story-9f7702b21495/demo/frame.js?v=2" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -30,7 +30,7 @@
   <section id="demo" aria-labelledby="demo-title">
     <span id="exempel"></span><span id="library"></span>
     <h2 id="demo-title">Så använder du Toptint</h2>
-    <p class="intro">Följ en person och se vad som händer på sidan när ändringen slås på och av.</p>
+    <p class="intro">Välj en person och klicka på den fästa Toptint-knappen i webbläsarens verktygsrad. Prova ändringen i popupen eller jämför före och efter direkt under sidan.</p>
     <fieldset class="people">
       <legend>Välj vem du vill följa</legend>
       <label><input type="radio" name="person" value="nora" checked><span><b>Nora</b><small>Hitta rätt bilder</small></span></label>
@@ -42,47 +42,57 @@
       <p id="story-description">Nora vill se foton från riktiga hem. Hon provar att dölja inspiration som är märkt som AI-genererad.</p>
     </div>
     <div class="browser story-browser">
-      <div class="toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span class="address" id="story-address">Exempel · Pinterest</span><a class="toolbar-label" href="#toptint-menu">Toptint-menyn</a></div>
+      <div class="toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span class="address" id="story-address">Exempel · Pinterest</span><button type="button" class="browser-pin" id="browser-pin" aria-controls="toptint-menu" aria-expanded="false" aria-label="Öppna Toptint"><span class="browser-pin-mark" aria-hidden="true">T</span><span>Toptint</span></button></div>
       <div class="desktop">
         <div>
           <div class="story-site" id="sample">
             <section class="story-page pins" id="nora-page" aria-label="Illustrerat bildflöde">
-              <div class="mock-nav pin-nav"><b>Pinterest <small>Illustrerat exempel</small></b><span class="pin-query">Inredningsinspiration</span></div>
-              <div class="pin-scroll" tabindex="0" role="region" aria-label="Rullbart flöde med inredningsbilder">
-                <div class="pin-grid">
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/03.png" width="473" height="649" loading="lazy" decoding="async" alt="Sovrum med synliga takbjälkar"></div></article>
-                  <article data-dismiss><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/12.png" width="736" height="1288" loading="lazy" decoding="async" alt="Vardagsrum med växtvägg och takfönster"><span>AI-genererad</span></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/16.png" width="736" height="881" loading="lazy" decoding="async" alt="Öppen spis vid en träpanel"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/01.png" width="736" height="567" loading="lazy" decoding="async" alt="Vardagsrum med trätak och öppen spis"></div></article>
-                  <article data-dismiss><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/14.png" width="1080" height="1433" loading="lazy" decoding="async" alt="Sovrum med betongväggar och breda fönster"><span>AI-genererad</span></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/06.png" width="958" height="1200" loading="lazy" decoding="async" alt="Badrum med gröna plattor och trätak"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/17.png" width="725" height="966" loading="lazy" decoding="async" alt="Svart eldstad mellan bokhyllor"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/09.png" width="1152" height="807" loading="lazy" decoding="async" alt="Vardagsrum med konst och skulpturer"></div></article>
-                  <article data-dismiss><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/11.png" width="736" height="920" loading="lazy" decoding="async" alt="Badrum med växter och slitsat trätak"><span>AI-genererad</span></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/04.png" width="736" height="919" loading="lazy" decoding="async" alt="Arbetsbord framför en väggbonad"></div></article>
-                  <article data-dismiss><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/15.png" width="736" height="1104" loading="lazy" decoding="async" alt="Vardagsrum med rund grön soffa"><span>AI-genererad</span></div></article>
-                  <article data-dismiss><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/13.png" width="736" height="981" loading="lazy" decoding="async" alt="Vardagsrum med träpanel och gula fåtöljer"><span>AI-genererad</span></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/18.png" width="1080" height="1440" loading="lazy" decoding="async" alt="Arbetsplats i ett galleri med tegelvägg"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/08.png" width="500" height="500" loading="lazy" decoding="async" alt="Pärldraperi framför en restauranginteriör"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/02.png" width="1170" height="1328" loading="lazy" decoding="async" alt="Vardagsrum med blå soffa och platsbyggt bord"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/07.png" width="1080" height="1440" loading="lazy" decoding="async" alt="Läshörna i en bokhandel i Daikanyama"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/10.png" width="1093" height="1457" loading="lazy" decoding="async" alt="Sovrum med mörk säng under ett vitt valv"></div></article>
-                  <article><div class="pin-photo"><img src="story-a7bf8b1e4b56/demo/inredning/05.png" width="735" height="838" loading="lazy" decoding="async" alt="Rum med textilier, keramik och tavelvägg"></div></article>
+              <div class="pin-chrome">
+                <nav class="pin-rail" aria-label="Navigering i bildexemplet">
+                  <a href="#nora-feed" class="pin-rail-current"><span class="pin-tile-icon" aria-hidden="true">▦</span>Flöde</a>
+
+                </nav>
+                <div class="pin-header">
+                  <div class="pin-brand"><b>Pinterest</b><small>Illustrerat exempel</small></div>
+                  <div class="pin-query"><span class="pin-search-icon" aria-hidden="true"></span><span>Inredningsinspiration</span></div>
+                  <div class="pin-topics" aria-label="Ämnen i exempelflödet"><b>Alla bilder</b><span>Inredning</span><span>Vardagsrum</span><span>Material</span></div>
                 </div>
+              <div class="pin-scroll" id="nora-feed" tabindex="0" role="region" aria-label="Rullbart flöde med inredningsbilder">
+                <div class="pin-grid">
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/03.png" width="473" height="649" loading="lazy" decoding="async" alt="Sovrum med synliga takbjälkar"></div></article>
+                  <article data-dismiss><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/12.png" width="736" height="1288" loading="lazy" decoding="async" alt="Vardagsrum med växtvägg och takfönster"><span>AI-genererad</span></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/16.png" width="736" height="881" loading="lazy" decoding="async" alt="Öppen spis vid en träpanel"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/01.png" width="736" height="567" loading="lazy" decoding="async" alt="Vardagsrum med trätak och öppen spis"></div></article>
+                  <article data-dismiss><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/14.png" width="1080" height="1433" loading="lazy" decoding="async" alt="Sovrum med betongväggar och breda fönster"><span>AI-genererad</span></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/06.png" width="958" height="1200" loading="lazy" decoding="async" alt="Badrum med gröna plattor och trätak"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/17.png" width="725" height="966" loading="lazy" decoding="async" alt="Svart eldstad mellan bokhyllor"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/09.png" width="1152" height="807" loading="lazy" decoding="async" alt="Vardagsrum med konst och skulpturer"></div></article>
+                  <article data-dismiss><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/11.png" width="736" height="920" loading="lazy" decoding="async" alt="Badrum med växter och slitsat trätak"><span>AI-genererad</span></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/04.png" width="736" height="919" loading="lazy" decoding="async" alt="Arbetsbord framför en väggbonad"></div></article>
+                  <article data-dismiss><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/15.png" width="736" height="1104" loading="lazy" decoding="async" alt="Vardagsrum med rund grön soffa"><span>AI-genererad</span></div></article>
+                  <article data-dismiss><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/13.png" width="736" height="981" loading="lazy" decoding="async" alt="Vardagsrum med träpanel och gula fåtöljer"><span>AI-genererad</span></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/18.png" width="1080" height="1440" loading="lazy" decoding="async" alt="Arbetsplats i ett galleri med tegelvägg"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/08.png" width="500" height="500" loading="lazy" decoding="async" alt="Pärldraperi framför en restauranginteriör"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/02.png" width="1170" height="1328" loading="lazy" decoding="async" alt="Vardagsrum med blå soffa och platsbyggt bord"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/07.png" width="1080" height="1440" loading="lazy" decoding="async" alt="Läshörna i en bokhandel i Daikanyama"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/10.png" width="1093" height="1457" loading="lazy" decoding="async" alt="Sovrum med mörk säng under ett vitt valv"></div></article>
+                  <article><div class="pin-photo"><img src="story-9f7702b21495/demo/inredning/05.png" width="735" height="838" loading="lazy" decoding="async" alt="Rum med textilier, keramik och tavelvägg"></div></article>
+                </div>
+              </div>
               </div>
             </section>
             <section class="story-page videos" id="sam-page" aria-label="Illustrerat videoflöde" hidden>
               <div class="mock-nav"><b>▶ Videoflödet</b><span>Rekommenderat</span></div>
               <div class="clip-grid">
-                <article><div class="clip"><img src="story-a7bf8b1e4b56/demo/jazzband.jpg" width="640" height="426" alt="Ett jazzband spelar"><span>42:00</span></div><h4>Jazz i köket</h4><small>Kvällsjazz</small></article>
-                <article data-dismiss><div class="clip"><img src="story-a7bf8b1e4b56/demo/snickeri.jpg" width="640" height="426" alt="En hantverkare borrar i en träskiva"><span>12:00</span></div><h4>Bygg ett skrivbord</h4><small>Verkstad hemma</small></article>
-                <article><div class="clip"><img src="story-a7bf8b1e4b56/demo/akustiskt.jpg" width="640" height="426" alt="En gitarrist spelar"><span>28:00</span></div><h4>En akustisk spelning</h4><small>Gatumusik Live</small></article>
-                <article data-dismiss><div class="clip"><img src="story-a7bf8b1e4b56/demo/goteborg-hamn.jpg" width="640" height="426" alt="Göteborgs hamn i skymning"><span>19:00</span></div><h4>En helg vid kusten</h4><small>Små utflykter</small></article>
-                <article><div class="clip"><img src="story-a7bf8b1e4b56/demo/piano-havet.jpg" width="640" height="426" alt="Ett piano vid havet"><span>35:00</span></div><h4>Piano vid havet</h4><small>Lugna toner</small></article>
-                <article data-dismiss><div class="clip"><img src="story-a7bf8b1e4b56/demo/mat-ute.jpg" width="640" height="426" alt="En person lagar mat över en lägereld"><span>08:00</span></div><h4>Middag över öppen eld</h4><small>Ute vid elden</small></article>
-                <article data-fill><div class="clip"><img src="story-a7bf8b1e4b56/demo/fiolspelning.jpg" width="640" height="426" alt="En violinist spelar inför publik"><span>24:00</span></div><h4>Stråkar i kväll</h4><small>Salong Live</small></article>
-                <article data-fill><div class="clip"><img src="story-a7bf8b1e4b56/demo/vinylspelare.jpg" width="640" height="426" alt="En skiva på en vinylspelare"><span>31:00</span></div><h4>Soul från skivbacken</h4><small>Skivhörnan</small></article>
-                <article data-fill><div class="clip"><img src="story-a7bf8b1e4b56/demo/trummor-scen.jpg" width="640" height="426" alt="En trummis spelar på scen"><span>16:00</span></div><h4>Trummor på lilla scenen</h4><small>Sessionsrummet</small></article>
+                <article><div class="clip"><img src="story-9f7702b21495/demo/jazzband.jpg" width="640" height="426" alt="Ett jazzband spelar"><span>42:00</span></div><h4>Jazz i köket</h4><small>Kvällsjazz</small></article>
+                <article data-dismiss><div class="clip"><img src="story-9f7702b21495/demo/snickeri.jpg" width="640" height="426" alt="En hantverkare borrar i en träskiva"><span>12:00</span></div><h4>Bygg ett skrivbord</h4><small>Verkstad hemma</small></article>
+                <article><div class="clip"><img src="story-9f7702b21495/demo/akustiskt.jpg" width="640" height="426" alt="En gitarrist spelar"><span>28:00</span></div><h4>En akustisk spelning</h4><small>Gatumusik Live</small></article>
+                <article data-dismiss><div class="clip"><img src="story-9f7702b21495/demo/goteborg-hamn.jpg" width="640" height="426" alt="Göteborgs hamn i skymning"><span>19:00</span></div><h4>En helg vid kusten</h4><small>Små utflykter</small></article>
+                <article><div class="clip"><img src="story-9f7702b21495/demo/piano-havet.jpg" width="640" height="426" alt="Ett piano vid havet"><span>35:00</span></div><h4>Piano vid havet</h4><small>Lugna toner</small></article>
+                <article data-dismiss><div class="clip"><img src="story-9f7702b21495/demo/mat-ute.jpg" width="640" height="426" alt="En person lagar mat över en lägereld"><span>08:00</span></div><h4>Middag över öppen eld</h4><small>Ute vid elden</small></article>
+                <article data-fill><div class="clip"><img src="story-9f7702b21495/demo/fiolspelning.jpg" width="640" height="426" alt="En violinist spelar inför publik"><span>24:00</span></div><h4>Stråkar i kväll</h4><small>Salong Live</small></article>
+                <article data-fill><div class="clip"><img src="story-9f7702b21495/demo/vinylspelare.jpg" width="640" height="426" alt="En skiva på en vinylspelare"><span>31:00</span></div><h4>Soul från skivbacken</h4><small>Skivhörnan</small></article>
+                <article data-fill><div class="clip"><img src="story-9f7702b21495/demo/trummor-scen.jpg" width="640" height="426" alt="En trummis spelar på scen"><span>16:00</span></div><h4>Trummor på lilla scenen</h4><small>Sessionsrummet</small></article>
               </div>
             </section>
             <section class="story-page news" id="alex-page" aria-label="Illustrerad nyhetssajt" hidden>
@@ -95,9 +105,9 @@
           </div>
           <div class="story-controls"><button type="button" id="story-action" aria-controls="sample" disabled>Visa efter</button><p class="scene-status" id="scene-status" role="status">Före · 18 bilder, varav 5 AI-märkta</p></div>
         </div>
-        <figure class="demo" id="toptint-menu">
-          <div class="demo-box"><iframe src="story-a7bf8b1e4b56/demo/index.html?person=nora&amp;v=2" title="Interaktiv Toptint-meny på engelska"></iframe></div>
-          <figcaption class="demo-note"><span id="demo-note" role="status">Knappen Visa efter använder Try it i Toptint-menyn. Visa före återställer ändringen.</span> <a href="#sample">Se ändringen på sidan</a>.</figcaption>
+        <figure class="demo" id="toptint-menu" hidden>
+          <div class="demo-box"><iframe src="story-9f7702b21495/demo/index.html?person=nora&amp;v=2" title="Interaktiv Toptint-meny på engelska"></iframe></div>
+          <figcaption class="demo-note"><span id="demo-note" role="status">Prova Try it i popupen och återställ med Disable.</span> <a href="#sample">Se ändringen på sidan</a>.</figcaption>
         </figure>
       </div>
     </div>
