@@ -1,7 +1,15 @@
 // The real popup uses an in-memory Chrome stand-in. The parent shows a sample of the Reading mode effect.
 (() => {
   const event = {addListener() {}}, local = {}, session = {}, active = new Map();
-  const host = 'news.example.com';
+  const person = new URLSearchParams(location.search).get('person');
+  const scenes = {
+    nora:{host:'inspiration.example',name:'Hide AI-labelled images',description:'Hide the images labelled as AI-generated in this example.'},
+    sam:{host:'video.example',name:'Music only',description:'Show only music videos in this example.'},
+    alex:{host:'kvallsbladet.example',name:'Evening view',description:'Use warmer colours and a still preview in this example.'}
+  };
+  const scene = Object.hasOwn(scenes,person) ? scenes[person] : null;
+  const host = scene?.host ?? 'news.example.com';
+  const source = scene ? 'demo-' + person : 'reading';
   let allowed = true;
   const post = data => {
     if (parent !== window) parent.postMessage(data,'*');
@@ -31,11 +39,19 @@
       resetWorldConfiguration:async () => {}
     },
     tabs:{
-      query:async () => [{id:1,url:'https://' + host + '/'}],
+      query:async () => {
+        if (scene) {
+          const {catalog} = globalThis.toptintDemoModules['catalog.js'];
+          if (!catalog.some(entry => entry.id === source)) {
+            catalog.push({id:source,...scene,category:'Demo',kind:'official',author:'Toptint',version:'1.0',license:null,permissions:['site'],code:'void 0;'});
+          }
+        }
+        return [{id:1,url:'https://' + host + '/'}];
+      },
       reload:async () => {
         const rows = await scripts().list();
-        const on = rows.some(row => row.source === 'reading' && row.enabled && active.has(row.id));
-        post({toptintDemo:'reading',on});
+        const on = rows.some(row => row.source === source && row.enabled && active.has(row.id));
+        post({toptintDemo:scene ? 'story' : 'reading',person,on});
       },
       create:library
     },

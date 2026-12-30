@@ -6,6 +6,56 @@ const status = document.getElementById('scene-status');
 const swedish = document.documentElement.lang === "sv";
 let height = 540;
 
+const people = document.querySelector('.people');
+const stories = {
+  nora:{
+    address:'inspiration.example / Hall',
+    title:'Nora letar efter idéer till hallen',
+    description:'Nora vill se foton från riktiga hem. Hon provar att dölja inspiration som är märkt som AI-genererad.',
+    before:'Före · Alla fyra inspirationsbilder visas',
+    after:'Efter · De två bilder som märkts som AI-genererade har dolts'
+  },
+  sam:{
+    address:'video.example / Rekommenderat',
+    title:'Sam vill hitta musik till matlagningen',
+    description:'Musik och andra videor ligger blandade i flödet. Sam provar ett läge som bara visar musik.',
+    before:'Före · Musik blandas med andra videor',
+    after:'Efter · Flödet visar bara musik'
+  },
+  alex:{
+    address:'kvallsbladet.example / Staden',
+    title:'Alex vill varva ner på kvällen',
+    description:'Alex provar en kvällsvy som tonar ner den ljusa sidan och gör förhandsvisningen stilla.',
+    before:'Före · Ljus sida med rörlig förhandsvisning',
+    after:'Efter · Varmare färger och stillbild'
+  }
+};
+let person = 'nora';
+
+function showStoryEffect(on) {
+  sample.classList.toggle('is-after',on);
+  status.textContent = stories[person][on ? 'after' : 'before'];
+}
+
+function selectPerson(value) {
+  if (!Object.hasOwn(stories,value) || value === person) return;
+  document.getElementById(person + '-page').hidden = true;
+  person = value;
+  document.getElementById(person + '-page').hidden = false;
+  const story = stories[person];
+  document.getElementById('story-address').textContent = story.address;
+  document.getElementById('story-title').textContent = story.title;
+  document.getElementById('story-description').textContent = story.description;
+  document.getElementById('demo-note').textContent = 'Välj Try it i menyn. Återställ med Disable.';
+  showStoryEffect(false);
+  frame.src = 'demo/index.html?person=' + person;
+}
+
+if (people) {
+  people.addEventListener('change',() => selectPerson(people.querySelector(':checked').value));
+  selectPerson(people.querySelector(':checked').value);
+}
+
 const preferDark = matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   document.documentElement.dataset.theme = theme.value || (preferDark.matches ? 'dark' : 'light');
@@ -27,8 +77,11 @@ addEventListener('message', ({source,data}) => {
     height = Math.min(800,Math.ceil(data.height));
     fit();
   }
+  if (data.toptintDemo === 'story' && people && data.person === person && typeof data.on === 'boolean') {
+    showStoryEffect(data.on);
+  }
   if (data.toptintDemo === 'note' && typeof data.text === 'string') {
-    document.getElementById('demo-note').textContent = swedish ? 'I Chrome öppnar Library hela Toptints bibliotek. Här kan du prova läsläget.' : data.text;
+    document.getElementById('demo-note').textContent = swedish ? 'Library öppnar hela biblioteket i Chrome. Välj kortet för det här exemplet i demon.' : data.text;
   }
   if (data.toptintDemo === 'reading' && typeof data.on === 'boolean') {
     sample.classList.toggle('reading',data.on);
