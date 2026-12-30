@@ -3,122 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Toptint · Make the web feel like yours</title>
 <meta name="description" content="Make your favorite websites easier to use with Toptint, an early Chrome extension for computers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Crect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%23111%22/%3E%3Cpolygon points=%2254.53%2C29.00 111.36%2C61.81 92.42%2C72.75 35.58%2C39.94%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C39.94 92.42%2C72.75 92.42%2C88.06 35.58%2C55.25%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2292.42%2C72.75 111.36%2C61.81 111.36%2C77.12 92.42%2C88.06%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2254.53%2C50.88 73.47%2C61.81 35.58%2C83.69 16.64%2C72.75%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2216.64%2C72.75 35.58%2C83.69 35.58%2C99.00 16.64%2C88.06%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C83.69 73.47%2C61.81 73.47%2C77.12 35.58%2C99.00%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
-<style>
-/* The palette, type and raised button follow extension/popup.css. */
-:root {
-  color-scheme:light;
-  --paper:#fff;
-  --ink:#111;
-  --muted:#5c5c61;
-  --line:#ececee;
-  --soft:#f4f4f6;
-  --scene:#f3f3f1;
-  --action:#111;
-  --action-ink:#fff;
-}
-:root[data-theme="dark"] {
-  color-scheme:dark;
-  --paper:#1f1f21;
-  --ink:#f1f1f3;
-  --muted:#b0b0b6;
-  --line:#38383c;
-  --soft:#2b2b2e;
-  --scene:#dededb;
-  --action:#fff;
-  --action-ink:#111;
-}
-* {box-sizing:border-box}
-body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.011em}
-.wrap {width:min(1080px,100% - 48px);margin-inline:auto}
-a {color:inherit;text-underline-offset:.2em}
-:focus-visible {outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,figure {margin:0}
-h1,h2,h3 {line-height:1.13;letter-spacing:-.043em;font-weight:700}
-h1 {font-size:clamp(2.7rem,7.1vw,5.2rem);max-width:15ch;text-wrap:balance}
-h2 {font-size:clamp(1.95rem,4.7vw,3rem);text-wrap:balance}
-h3 {font-size:1.22rem}
-header {display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
-.brand {display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:750;text-decoration:none}
-.brand svg {display:block}
-nav {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:.95rem}
-.theme {display:flex;align-items:center;gap:6px;color:var(--muted)}
-select {font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
-.hero {padding-block:clamp(34px,6.5vw,84px) 42px}
-.platform {color:var(--muted);font-weight:650;margin-bottom:12px}
-.lead {font-size:clamp(1.12rem,2.2vw,1.35rem);max-width:53ch;margin:16px 0 24px;color:var(--muted)}
-.action {display:inline-block;margin:0 6px 6px 0;padding:9px 18px;border:2px solid #111;box-shadow:3px 3px 0 #cfcfcf,6px 6px 0 #9a9a9a;background:var(--action);color:var(--action-ink);font-weight:700;text-decoration:none}
-.action:hover {box-shadow:2px 2px 0 #cfcfcf,4px 4px 0 #9a9a9a}
-section:not(.hero) {padding-block:clamp(30px,5vw,62px);border-top:1px solid var(--line)}
-.intro {color:var(--muted);max-width:62ch;margin:12px 0 22px}
-.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card {overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-.card-copy {padding:16px}
-.card-copy p {margin-top:5px;color:var(--muted)}
-.card-copy a {display:inline-block;margin-top:8px;font-weight:650}
-.art {height:118px;display:grid;place-items:center;overflow:hidden;background:var(--scene);color:#111}
-.mini {width:min(72%,225px);height:78px;border:2px solid #111;border-radius:6px;background:#fff;box-shadow:4px 4px 0 #9a9a9a}
-.mini-bar {display:block;height:16px;padding-left:7px;border-bottom:1px solid #111;font-size:8px;line-height:14px;letter-spacing:1px}
-.mini-read {width:62%;margin:11px auto}
-.mini-read b {display:block;width:60%;height:7px;margin-bottom:7px;border-radius:2px;background:#111}
-.mini-read span {display:block;height:3px;margin-top:4px;border-radius:3px;background:#9a9a9a}
-.mini-read span:last-child {width:70%}
-.mini-videos {display:flex;justify-content:center;gap:8px;padding:11px}
-.mini-videos span {display:grid;place-items:center;width:34%;height:28px;background:#e8e8ec;border-radius:4px;font-size:9px}
-.mini-top {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px}
-.mini-top span {width:40%;height:18px;background:repeating-linear-gradient(#9a9a9a 0 2px,transparent 2px 6px)}
-.mini-top b {padding:3px 5px;border:1px solid #111;border-radius:3px;font-size:9px;white-space:nowrap}
-.browser {border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
-.toolbar {display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
-.window-dots {white-space:nowrap;color:var(--muted);letter-spacing:.13em}
-.address {flex:1;padding:4px 10px;border-radius:6px;background:var(--soft);color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
-.toolbar-label {font-size:.875rem;font-weight:700}
-.desktop {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:18px;align-items:start;padding:18px}
-.sample {background:#fff;color:#111;border-radius:8px;min-height:300px;padding:clamp(16px,3vw,30px)}
-.masthead {font-size:clamp(1.3rem,3vw,1.95rem);font-weight:750;letter-spacing:-.04em;border-bottom:2px solid #111;padding-bottom:9px}
-.sample article {margin-top:20px;line-height:1.28}
-.sample article h3 {font-size:clamp(1.6rem,3vw,2.25rem);margin-bottom:10px}
-.sample article p + p {margin-top:10px}
-.sample.reading article {max-width:68ch;margin-inline:auto;line-height:1.8}
-.demo {min-width:0}
-.demo-box {width:100%;max-width:380px;overflow:hidden;border-radius:10px;background:#fff;height:390px;box-shadow:0 4px 14px rgb(0 0 0 /.16)}
-.demo-box iframe {display:block;width:380px;height:540px;transform-origin:top left;border:0}
-.demo-note {padding-top:10px;color:var(--muted);font-size:.875rem}
-.scene-status {margin-top:10px;font-size:.875rem;font-weight:700}
-.feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(16px,4vw,48px)}
-.feature p,.status p {margin-top:9px;color:var(--muted)}
-.feature .example-box {padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.example-box p {margin-top:8px}
-.example-box .signal {display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-weight:650;color:var(--ink)}
-.status {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.feedback {padding:18px;background:var(--soft);border-radius:12px}
-footer {padding-block:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
-footer p + p {margin-top:6px}
-@media (max-width:730px) {
-  .desktop,.cards,.feature,.status {grid-template-columns:minmax(0,1fr)}
-  .desktop {gap:14px;padding:12px}
-  .demo {width:min(380px,100%);margin-inline:auto}
-  .sample {min-height:0}
-  .card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
-  .art {height:auto;min-height:115px}
-}
-@media (max-width:440px) {
-  .wrap {width:calc(100% - 30px)}
-  nav {gap:6px 13px}
-  .toolbar {gap:7px;padding-inline:10px}
-  .card-copy {padding:12px}
-  .mini-top {padding-inline:6px}
-}
-</style>
+<link rel="stylesheet" href="page.css">
 <script src="demo/frame.js" defer></script>
 </head>
 <body>
 <header class="wrap">
   <a class="brand" href="index.html"><svg width="44" height="44" aria-hidden="true" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#111"/><polygon points="54.53,29.00 111.36,61.81 92.42,72.75 35.58,39.94" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,39.94 92.42,72.75 92.42,88.06 35.58,55.25" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="92.42,72.75 111.36,61.81 111.36,77.12 92.42,88.06" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="54.53,50.88 73.47,61.81 35.58,83.69 16.64,72.75" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="16.64,72.75 35.58,83.69 35.58,99.00 16.64,88.06" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,83.69 73.47,61.81 73.47,77.12 35.58,99.00" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>Toptint</a>
   <nav aria-label="Page">
+    <a href="sv.html" hreflang="sv" lang="sv">Svenska</a>
     <a href="#library">Library</a> <a href="#demo">Try it</a>
     <a href="#opinion">Feedback</a>
     <label class="theme">Theme <select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -176,7 +72,7 @@ footer p + p {margin-top:6px}
   <section class="feature" id="custom" aria-labelledby="custom-title">
     <div>
       <h2 id="custom-title">Want a change that’s missing?</h2>
-      <p>Connect an assistant you already use and describe what you want to change. It can prepare a change for that site. You review it in Toptint and decide when to turn it on.</p>
+      <p>Follow the setup steps to connect your assistant through MCP. Then ask in your usual chat to find a ready-made change in the Toptint library or make one for you. Toptint runs the change in Chrome after you approve it.</p>
     </div>
     <div class="example-box">
       <h3>A shop keeps showing a newsletter pop-up</h3>
@@ -198,7 +94,7 @@ footer p + p {margin-top:6px}
     <div>
       <h2 id="today-title">Where it is today</h2>
       <p>Toptint is an early desktop Chrome extension. You can explore the library and try the menu here on any screen.</p>
-      <p>Connecting your own assistant through MCP is still in testing. If you share a site with the assistant, what it reads goes to its provider.</p>
+      <p>The MCP connection is still being tested, starting with Claude Desktop. If you share a site with the assistant, what it reads goes to its provider.</p>
     </div>
     <div class="feedback">
       <h3>Tell us what you’d change first</h3>

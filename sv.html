@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Toptint · Gör dina favoritsajter till dina</title>
+<meta name="description" content="Gör dina favoritsajter enklare att använda med Toptint, ett nytt Chrome-tillägg för dator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22128%22 height=%22128%22 viewBox=%220 0 128 128%22%3E%3Crect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%23111%22/%3E%3Cpolygon points=%2254.53%2C29.00 111.36%2C61.81 92.42%2C72.75 35.58%2C39.94%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C39.94 92.42%2C72.75 92.42%2C88.06 35.58%2C55.25%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2292.42%2C72.75 111.36%2C61.81 111.36%2C77.12 92.42%2C88.06%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2254.53%2C50.88 73.47%2C61.81 35.58%2C83.69 16.64%2C72.75%22 fill=%22%23fff%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2216.64%2C72.75 35.58%2C83.69 35.58%2C99.00 16.64%2C88.06%22 fill=%22%239a9a9a%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2235.58%2C83.69 73.47%2C61.81 73.47%2C77.12 35.58%2C99.00%22 fill=%22%23cfcfcf%22 stroke=%22%23111%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<script src="demo/frame.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="sv.html"><svg width="44" height="44" aria-hidden="true" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#111"/><polygon points="54.53,29.00 111.36,61.81 92.42,72.75 35.58,39.94" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,39.94 92.42,72.75 92.42,88.06 35.58,55.25" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="92.42,72.75 111.36,61.81 111.36,77.12 92.42,88.06" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="54.53,50.88 73.47,61.81 35.58,83.69 16.64,72.75" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="16.64,72.75 35.58,83.69 35.58,99.00 16.64,88.06" fill="#9a9a9a" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="35.58,83.69 73.47,61.81 73.47,77.12 35.58,99.00" fill="#cfcfcf" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>Toptint</a>
+  <nav aria-label="Sidnavigering">
+    <a href="index.html" hreflang="en" lang="en">English</a>
+    <a href="#library">Bibliotek</a> <a href="#demo">Prova</a>
+    <a href="#opinion">Ge respons</a>
+    <label class="theme">Tema <select id="theme"><option value="">System</option><option value="light">Ljust</option><option value="dark">Mörkt</option></select></label>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="platform">Ett tillägg för Chrome på datorn</p>
+    <h1 id="hero-title">Webben är full av saker du aldrig bett om.</h1>
+    <p class="lead">Gör dina favoritsajter till dina. Dölj det som stör, ta bort det du ändå scrollar förbi och behåll det du kom för. Börja med en färdig ändring från biblioteket.</p>
+    <a class="action" href="#library">Se färdiga ändringar</a>
+  </section>
+  <section id="library" aria-labelledby="library-title">
+    <h2 id="library-title">Välj vad du vill ändra</h2>
+    <p class="intro">Öppna Toptint på en sajt för att se vilka färdiga ändringar som passar där. Välj en att testa. Du kan stänga av den när du vill.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-read"><b></b><span></span><span></span><span></span></div></div></div>
+        <div class="card-copy"><h3>Läsläge</h3><p>Gör täta artiklar lättare att läsa med kortare rader och större radavstånd.</p><a href="#demo">Prova läsläget</a></div>
+      </article>
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-videos"><span>▶</span><span>▶</span></div></div></div>
+        <div class="card-copy"><h3>Dölj Shorts</h3><p>Dölj Shorts-klipp och Shorts-rader när du surfar på YouTube.</p></div>
+      </article>
+      <article class="card">
+        <div class="art" aria-hidden="true"><div class="mini"><span class="mini-bar">● ● ●</span><div class="mini-top"><span></span><b>↑ Toppen</b></div></div></div>
+        <div class="card-copy"><h3>Till toppen</h3><p>Hoppa direkt till toppen av en lång sida med ett klick.</p></div>
+      </article>
+    </div>
+  </section>
+  <section id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">Prova läsläget</h2>
+    <p class="intro">Välj <strong lang="en">Reading mode</strong> i Toptint-menyn och klicka på <strong lang="en">Try it</strong>. Se vad som ändras på exempelsidan. Klicka på <strong lang="en">Disable</strong> för att ångra.</p>
+    <div class="browser">
+      <div class="toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span class="address">news.example.com</span><span class="toolbar-label">Toptint öppet</span></div>
+      <div class="desktop">
+        <div>
+          <div class="sample" id="sample">
+            <p class="masthead">Söndagsbilagan</p>
+            <article>
+              <h3>En lugnare väg genom stan</h3>
+              <p>Tidigt på söndagar är det lugnt längs ån. Marknadsstånden har precis öppnat och doften av nybakat bröd sprider sig längs gatan.</p>
+              <p>Ta vägen över den gamla järnvägsbron så passerar du stadsparken på väg ner till hamnen.</p>
+            </article>
+          </div>
+          <p class="scene-status" id="scene-status" role="status">Före · Läsläget är av</p>
+        </div>
+        <figure class="demo">
+          <div class="demo-box"><iframe src="demo/index.html" title="Interaktiv Toptint-meny på engelska"></iframe></div>
+          <figcaption class="demo-note"><span id="demo-note" role="status">En förhandsvisning av tillägget för dator. Ändringarna påverkar bara exempelsidan.</span> <a href="#sample">Se exempelsidan</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="feature" id="custom" aria-labelledby="custom-title">
+    <div>
+      <h2 id="custom-title">Saknar du en ändring?</h2>
+      <p>Följ instruktionerna för att koppla din assistent till Toptint via MCP. Be sedan i din vanliga chatt om hjälp att hitta en färdig ändring i biblioteket eller skapa en egen. Toptint kör ändringen i Chrome när du har godkänt den.</p>
+    </div>
+    <div class="example-box">
+      <h3>En webbutik visar samma nyhetsbrevsruta om och om igen</h3>
+      <p>Be assistenten dölja rutan. När du har godkänt ändringen kan du handla utan att den kommer i vägen.</p>
+    </div>
+  </section>
+  <section class="feature" id="watch" aria-labelledby="watch-title">
+    <div>
+      <h2 id="watch-title">Få en signal om en ändring verkar ha slutat fungera</h2>
+      <p>Webbsidor byggs om. Toptint kan märka tecken på att en av dina egna ändringar inte fungerar som förut. Öppna menyn och kolla sidan. Om din assistent skapade ändringen kan du be den föreslå en lösning som du granskar innan den börjar gälla.</p>
+    </div>
+    <div class="example-box">
+      <h3>Nyhetsbrevsrutan är tillbaka</h3>
+      <p>Toptint kan be dig kontrollera om ändringen fortfarande fungerar.</p>
+      <p class="signal">Fungerar det fortfarande?</p>
+    </div>
+  </section>
+  <section id="opinion" class="status" aria-labelledby="today-title">
+    <div>
+      <h2 id="today-title">Så långt har vi kommit</h2>
+      <p>Toptint är ett Chrome-tillägg för dator som fortfarande utvecklas. Här kan du kika på biblioteket och prova menyn även i mobilen.</p>
+      <p>MCP-kopplingen testas fortfarande, med Claude Desktop först. Om du delar en sajt med assistenten skickas det den läser till leverantören av assistenten.</p>
+    </div>
+    <div class="feedback">
+      <h3>Vad skulle du ändra först?</h3>
+      <p>Svara gärna den som skickade länken. Berätta vilken sajt du tänker på, vad du vill ändra eller vad som var oklart i demon.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p><a href="privacy.html">Integritetspolicy (engelska)</a> · <a href="https://github.com/toptint">GitHub</a></p>
+  <p>YouTube är ett varumärke som tillhör Google LLC. Toptint har ingen koppling till Google och stöds inte av Google.</p>
+</footer>
+</body>
+</html>
